@@ -74,7 +74,8 @@ def main():
         if not os.path.exists(output_dir):
             os.makedirs(output_dir)
         if os.path.exists(args.output):
-            rsync_folder(args.output, args.tmp_folder)
+            # copy the content of the previous output folder (e.g., checkpoints) into output_dir
+            rsync_folder(args.output + os.path.sep, output_dir)
     else:
         data_dir = args.data
         output_dir = args.output
